@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div style="margin: 10px 0; text-align: center;">
+        <h2>Şərt yoxlama</h2>
+        <span>Yaşınızı daxil edin:</span> <input type="number" id="age">
+        <h4>Hansı bilet növünü seçirsiniz?</h4>
+        <input type="radio" id="vip"> <span>VIP bilet</span>
+        <input type="radio" id="std"> <span>Standart bilet</span>
+        <div style="padding-top: 10px;">
+            <p>Biletiniz varmı? <input type="checkbox" id="b"></p>
+            <p>Şəxsiyyət vəsiqəniz varmı? <input type="checkbox" id="s"></p>
+        </div>
+        <button onclick="yoxla1()" style="margin-top: 10px;">Yoxla</button>
+        <p id="ntc1"></p>
+
+        <script>
+            const age = document.getElementById('age')
+            const vip = document.getElementById('vip')
+            const std = document.getElementById('std')
+            const b = document.getElementById('b')
+            const s = document.getElementById('s')
+            const ntc1 = document.getElementById('ntc1')
+
+            function yoxla1() {
+                if (age.value < 18) {
+                    ntc1.innerHTML = 'Yaşınız 18-dən kiçikdir. Girişə icazə verilmir'
+                }
+                else if (age.value >= 18 && vip.checked == true && b.checked == true) {
+                    ntc1.innerHTML = 'VIP bilet ilə keçə bilərsiniz'
+                }
+                else if (age.value >= 18 && vip.checked == true && s.checked == true) {
+                    ntc1.innerHTML = 'VIP bilet ilə keçə bilərsiniz'
+                }
+                else if (age.value >= 18 && std.checked == true && b.checked == true) {
+                    ntc1.innerHTML = 'Standart bilet ilə keçə bilərsiniz'
+                }
+                else if (age.value >= 18 && std.checked == true && s.checked == true) {
+                    ntc1.innerHTML = 'Standart bilet ilə keçə bilərsiniz'
+                }
+                else if (age.value >= 18 && b.checked == false && s.checked == false) {
+                    ntc1.innerHTML = 'Bilet və ya şəxsiyyət vəsiqəsi tələb olunur'
+                }
+            }
+
+        </script>
+
+    </div>
+    <hr>
+    <div style="margin: 10px 0; text-align: center;">
+        <h2>Avtomobil kirayəsi</h2>
+        <span>Yaşınızı daxil edin:</span> <input type="number" id="age2">
+        <p>Sürücülük vəsiqəniz varmı? <input type="checkbox" id="v"></p>
+        <p>Lüks avtomobil istəyirsiniz? <input type="checkbox" id="L"></p>
+        <p>Depozit ödəməyə hazırsınız? <input type="checkbox" id="d"></p>
+        <button onclick="yoxla2()" style="margin-top: 10px;">Yoxla</button>
+        <p id="ntc2"></p>
+
+        <script>
+            const age2 = document.getElementById('age2')
+            const v = document.getElementById('v')
+            const L = document.getElementById('L')
+            const d = document.getElementById('d')
+            const ntc2 = document.getElementById('ntc2')
+
+            function yoxla2() {
+                if (age2.value < 18){
+                    ntc2.innerHTML = 'Yaşınız 18-dən kiçikdir. Avtomobil kitayə verilməyəcək'
+                }
+                else if (age2.value >= 18 && v.checked == true && L.checked == true && d.checked == true) {
+                    ntc2.innerHTML = 'Lüks avtomobil kirayə verilir, depozit alındı.'
+                }
+                else if (age2.value >= 18 && v.checked == true && L.checked == true && d.checked == false) {
+                    ntc2.innerHTML = 'Lüks avtomobil kirayə verilir, ancaq depozit tələb olunur!'
+                }
+                else if (age2.value >= 18 && v.checked == true && L.checked == false && d.checked == false) {
+                    ntc2.innerHTML = 'Əgər depozit ödəməsəniz, adi avtomobil veriləcək.'
+                }
+                else{ 
+                    ntc2.innerHTML = 'Sürücülük vəsiqəniz tələb olunur!'
+                }
+            }
+
+        </script>
+
+    </div>
+    <hr>
+    <div style="margin: 10px 0; text-align: center;">
+        <h2>Anbar məhsulu yoxlama</h2>
+        <input type="number" placeholder="Məhsulun nömrəsini daxil edin" id="say">
+        <button onclick="yoxla3()" style="margin-top: 10px;">Yoxla</button>
+        <p id="ntc3"></p>
+
+        <script>
+            const say = document.getElementById('say')
+            const ntc3 = document.getElementById('ntc3')
+
+            function yoxla3() {
+                if (say.value == 1) 
+                    ntc3.innerHTML = 'Bu ID-li məhsul var: Kitab'
+                else if (say.value == 2) 
+                    ntc3.innerHTML = 'Bu ID-li məhsul var: Dəftər'
+                
+                else if (say.value == 3) 
+                    ntc3.innerHTML = 'Bu ID-li məhsul var: Qələm'
+                
+                else if (say.value == 4) 
+                    ntc3.innerHTML = 'Bu ID-li məhsul var: Çanta'
+                
+                else if (say.value == 5) 
+                    ntc3.innerHTML = 'Bu ID-li məhsul var: Karandaş'
+                
+                else {
+                    ntc3.innerHTML = 'Belə məhsul yoxdur'
+                }
+            }
+        </script>
+    </div>
+    <hr>
+    <div style="margin: 10px 0; text-align: center;">
+        <h2>Sadə balans sistemi</h2>
+        <h3 id="balans">Balans 500 AZN</h3>
+        <input type="number" placeholder="Məbləğ" id="azn">
+        <button onclick="artır()">+ Pul artır</button>
+        <button onclick="çıxar()">- Pul çıxar</button>
+        <p id="ntc4"></p>
+
+        <script>
+            const balans = document.getElementById('balans')
+            const azn = document.getElementById('azn')
+            const ntc4 = document.getElementById('ntc4')
+            let bls = 500
+
+            function çıxar() {
+                if (azn.value > bls) {
+                    ntc4.innerHTML = 'Kifayət qədər məbləğ yoxdur!'
+                }
+                else {
+                    bls = bls - azn.value
+                    ntc4.innerHTML = 'Pul çıxarıldı'
+                    balans.innerHTML = `Balans: ${bls} AZN`
+                }
+            }
+            function artır() {
+                bls = bls + +azn.value
+                ntc4.innerHTML = 'Pul əlavə olundu'
+                balans.innerHTML = `Balans ${bls} AZN`
+            }
+
+        </script>
+
+    </div>
+    <div style="margin: 10px 0; text-align: center;"></div>
+</body>
+
+</html>
